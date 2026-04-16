@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Arixma ❤️</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background: linear-gradient(270deg, #ff758c, #ff7eb3, #ff9a9e);
+      background-size: 600% 600%;
+      animation: fondo 10s ease infinite;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 2.8em;
+  animation: aparecer 2s ease;
+}
+
+p {
+  font-size: 1.2em;
+  max-width: 600px;
+  margin: 20px auto;
+  line-height: 1.6;
+  animation: aparecer 3s ease;
+}
+
+.galeria {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.foto {
+  opacity: 0;
+  transform: scale(0.8) translateY(30px);
+  animation: aparecerFoto 1.5s forwards;
+  max-width: 220px;
+}
+
+.foto:nth-child(1) { animation-delay: 1s; }
+.foto:nth-child(2) { animation-delay: 2s; }
+.foto:nth-child(3) { animation-delay: 3s; }
+
+.foto img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  transition: 0.4s;
+}
+
+.foto img:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.frase {
+  margin-top: 10px;
+  font-size: 0.95em;
+  background: rgba(0,0,0,0.2);
+  padding: 8px;
+  border-radius: 10px;
+}
+
+@keyframes aparecerFoto {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 25px;
+  font-size: 1em;
+  border: none;
+  border-radius: 25px;
+  background-color: white;
+  color: #ff4f81;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: aparecer 4s ease;
+}
+
+button:hover {
+  background-color: #ffe0ea;
+  transform: scale(1.1);
+}
+
+.mensaje {
+  margin-top: 30px;
+  display: none;
+  font-size: 1.4em;
+  animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.corazon {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: caer 5s linear infinite;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <h1>Para vos, Arixma 💕</h1>
+  <p>
+    No soy perfecto, pero hay algo que tengo claro: lo que siento por vos es real.
+    Me equivoqué en muchas cosas, pero no en elegirte.
+    Y si hay algo que quiero, es seguir intentándolo con vos.
+  </p>  <!-- GALERÍA CON FRASES -->  <div class="galeria">
+    <div class="foto">
+      <img src="foto1.jpg" alt="Nosotros 1">
+      <div class="frase">Acá poné tu frase 1 💕</div>
+    </div><div class="foto">
+  <img src="foto2.jpg" alt="Nosotros 2">
+  <div class="frase">Acá poné tu frase 2 💕</div>
+</div>
+
+<div class="foto">
+  <img src="foto3.jpg" alt="Nosotros 3">
+  <div class="frase">Acá poné tu frase 3 💕</div>
+</div>
+
+  </div><button onclick="mostrarMensaje()">Tocá acá</button>
+
+  <div class="mensaje" id="mensaje">
+    Sos muy importante para mí ❤️
+  </div>  <audio controls autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+</div><script>
+function mostrarMensaje() {
+  document.getElementById("mensaje").style.display = "block";
+}
+
+function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerHTML = "❤️";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(corazon);
+
+  setTimeout(() => {
+    corazon.remove();
+  }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script></body>
+</html>
